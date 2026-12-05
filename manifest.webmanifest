@@ -1,0 +1,1 @@
+{"name": "Tallriken", "short_name": "Tallriken", "start_url": "./", "display": "standalone", "background_color": "#f2f6f1", "theme_color": "#2f5d50", "lang": "sv", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}

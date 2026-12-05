@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tallriken</title>
+  <meta name="description" content="Hem- och konsumentkunskap för åk 7–9: tallriksmodellen och kostråden, de sex näringsämnena, kolhydrater och blodsocker, måltidsordning, vitaminer och mineraler, hygien och matsvinn – och provträning.">
+  <meta name="theme-color" content="#2f5d50">
+  <!-- The revision: raise both with every change that goes live; core.js shows them on the start screen -->
+  <meta name="skolappar:version" content="1">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Tallriken</h1>
+      <p class="lead">Vad gör maten i kroppen – och hur lägger du upp en dag som håller? Utforska, gissa först och träna inför provet om hälsa och levnadsvanor.</p>
+      <div class="stations">
+        <button class="station" data-go="tallrik" type="button"><span class="emoji" aria-hidden="true">🍽️</span><b>Tallriksmodellen</b><small>lägg upp en lunch – och kostråden</small><em class="reach" id="reach-tallrik"></em><i id="star-tallrik"></i></button>
+        <button class="station" data-go="sex" type="button"><span class="emoji" aria-hidden="true">🧩</span><b>Sex näringsämnen</b><small>vad de gör och var de finns</small><em class="reach" id="reach-sex"></em><i id="star-sex"></i></button>
+        <button class="station" data-go="blod" type="button"><span class="emoji" aria-hidden="true">📈</span><b>Kolhydrater och blodsocker</b><small>socker, stärkelse, fibrer – och kurvan</small><em class="reach" id="reach-blod"></em><i id="star-blod"></i></button>
+        <button class="station" data-go="dag" type="button"><span class="emoji" aria-hidden="true">🕖</span><b>Måltidsordning</b><small>bygg en dag – utan frukost?</small><em class="reach" id="reach-dag"></em><i id="star-dag"></i></button>
+        <button class="station" data-go="vit" type="button"><span class="emoji" aria-hidden="true">🥛</span><b>Vitaminer, mineraler och vatten</b><small>D, C, B12, folat, järn, kalcium, jod</small><em class="reach" id="reach-vit"></em><i id="star-vit"></i></button>
+        <button class="station" data-go="kok" type="button"><span class="emoji" aria-hidden="true">🌡️</span><b>Hygien och matsvinn</b><small>farozonen, datum och rester</small><em class="reach" id="reach-kok"></em><i id="star-kok"></i></button>
+        <button class="station" data-go="quiz" type="button"><span class="emoji" aria-hidden="true">📝</span><b>Provträning</b><small>åtta blandade uppgifter från alla stationer</small><em class="reach" id="reach-quiz"></em><i id="star-quiz"></i></button>
+      </div>
+      <p class="facts">Åk 7–9, hem- och konsumentkunskap. En station tar ungefär fem minuter.</p>
+      <details class="adult">
+        <summary>För dig som är vuxen</summary>
+        <p><b>Lgr22, hem- och konsumentkunskap åk 7–9:</b></p>
+        <ul class="lgr">
+          <li><b>HKK.7-9.3.1</b> ”Sammansättning av varierade och balanserade måltider och anpassning till individuella behov.”</li>
+          <li><b>HKK.7-9.1.8</b> ”Hygien och livsmedelssäkerhet i samband med hantering, tillagning och förvaring av livsmedel.”</li>
+          <li><b>HKK.7-9.3.4</b> ”Resurshushållning. Ställningstaganden vid val och användning av livsmedel och andra varor. Hur produktion, transport och återvinning av livsmedel och andra varor påverkar människors hälsa, ekonomi och miljö.”</li>
+        </ul>
+        <p><b>Vad appen tränar:</b> tallriksmodellen och Livsmedelsverkets kostråd, de sex näringsämnena (kolhydrater, protein, fett, vitaminer, mineralämnen och vatten), sorterna av kolhydrater och hur olika frukostar påverkar blodsockret, måltidsordning, sju vitaminer och mineralämnen samt vatten, och hygien, datummärkning och matsvinn. Varje station har sex uppgifter som klättrar från Nivå 1 (åk 7) via Nivå 2 (åk 8) och Nivå 3 (åk 9) till Kluring; Provträning blandar alla stationer.</p>
+        <p><b>Hur den fungerar:</b> varje station börjar med en modell att utforska – en tallrik att lägga upp, en blodsockerkurva, en dag med måltider, en termometer – och en fråga där eleven gissar först. Ledtrådar finns i tre steg. Ett fel svar får en förklaring av just det misstaget, två missar visar lösningen, och missade uppgifter kommer tillbaka som repetition. Allt står i text, så appen fungerar med ljudet avstängt. Kurvorna och bakterierna i modellerna är förenklade bilder, inga mätvärden. Appen pratar aldrig om kroppsvikt eller kalorier och ger inga medicinska råd.</p>
+        <p><b>Källor:</b> Livsmedelsverket, livsmedelsverket.se: Tallriksmodellen; Kostråd för vuxna (uppdaterade april 2025) med råden om grönsaker, frukt och bär, fullkorn, bönor, ärter och linser, fisk, kött och chark, mejeriprodukter, matfetter, salt samt läsk, sötsaker och snacks; Barn och ungdomar 2–17 år; Näringsämnen (kolhydrater, fibrer, GI, protein, vatten, D-vitamin, C-vitamin, vitamin B12, folat, järn, kalcium, jod); Hygien när du lagar mat; Avsvalning av mat; Förvaring av kylvaror; Mat i sommartider; Fakta om matsvinn; Vanliga frågor om datummärkning. Gränserna 8 och 60 °C för farozonen är de som Livsmedelsverkets Kontrollwiki använder för kylförvaring och varmhållning.</p>
+        <p>Inga konton, ingen reklam, inga uppgifter om barn.</p>
+        <p class="vline">Version 1 · uppdaterad 2026-12-05</p>
+      </details>
+      <p class="version" id="version">Version 1 · uppdaterad 2026-12-05</p>
+    </section>
+
+    <!-- The stations: app.js builds the inside of each (level, progress, the task and the model) -->
+    <section class="screen st" id="tallrik" hidden data-title="Tallriksmodellen"></section>
+    <section class="screen st" id="sex" hidden data-title="Sex näringsämnen"></section>
+    <section class="screen st" id="blod" hidden data-title="Kolhydrater och blodsocker"></section>
+    <section class="screen st" id="dag" hidden data-title="Måltidsordning"></section>
+    <section class="screen st" id="vit" hidden data-title="Vitaminer, mineraler och vatten"></section>
+    <section class="screen st" id="kok" hidden data-title="Hygien och matsvinn"></section>
+    <section class="screen st nomodel" id="quiz" hidden data-title="Provträning"></section>
+  </main>
+  <script src="core.js"></script>
+  <script src="data.js"></script>
+  <script src="models.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
